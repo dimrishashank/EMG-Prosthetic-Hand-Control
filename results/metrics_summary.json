@@ -1,0 +1,81 @@
+{
+  "dataset_rows": 10000,
+  "window_samples": 1880,
+  "subjects": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "rest_calibration_V": {
+    "1": 0.1908,
+    "2": 0.1746,
+    "3": 0.177,
+    "4": 0.2737
+  },
+  "mvc_calibration_V": {
+    "1": 0.4741,
+    "2": 0.3568,
+    "3": 0.5232,
+    "4": 0.567
+  },
+  "regression_pooled": {
+    "Linear Regression": {
+      "R2_pct": 64.72,
+      "CV5_R2_pct": 62.39,
+      "MSE": 0.38473,
+      "MAE_V": 0.5131,
+      "Infer_ms": 0.0051
+    },
+    "SVR (RBF)": {
+      "R2_pct": 83.54,
+      "CV5_R2_pct": 82.69,
+      "MSE": 0.17945,
+      "MAE_V": 0.2891,
+      "Infer_ms": 0.1941
+    },
+    "Random Forest": {
+      "R2_pct": 86.0,
+      "CV5_R2_pct": 85.75,
+      "MSE": 0.15271,
+      "MAE_V": 0.2044,
+      "Infer_ms": 0.1705
+    },
+    "1D-CNN + Bi-LSTM": {
+      "R2_pct": 83.32,
+      "CV5_R2_pct": null,
+      "MSE": 0.18193,
+      "MAE_V": 0.2588,
+      "Infer_ms": 13.9117
+    }
+  },
+  "classification_pooled": {
+    "SVM_5Load_Acc_pct": 85.37,
+    "RF_5Load_Acc_pct": 86.7,
+    "RF_3Zone_Acc_pct": 93.62,
+    "CNN_BiLSTM_3Zone_Acc_pct": 92.02,
+    "CNN_BiLSTM_3Zone_F1_pct": 91.31
+  },
+  "per_subject_rf": {
+    "Subject_1": {
+      "R2_pct": 86.02,
+      "MSE": 0.153,
+      "Acc_5Load_pct": 75.53
+    },
+    "Subject_2": {
+      "R2_pct": 92.73,
+      "MSE": 0.0799,
+      "Acc_5Load_pct": 95.74
+    },
+    "Subject_3": {
+      "R2_pct": 88.7,
+      "MSE": 0.1115,
+      "Acc_5Load_pct": 89.36
+    },
+    "Subject_4": {
+      "R2_pct": 91.5,
+      "MSE": 0.0981,
+      "Acc_5Load_pct": 84.04
+    }
+  }
+}

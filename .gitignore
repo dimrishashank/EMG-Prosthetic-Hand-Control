@@ -1,0 +1,60 @@
+# Python / Cache / Temp
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.kilo/
+~$*
+
+# Academic Deliverables, Presentations & Co-Authored Manuscripts
+Mid-term/
+End term/
+*.docx
+*.doc
+*.pptx
+*.zip
+*.tex
+*.html
+/*.pdf
+!paper_figures/*.pdf
+main_conference_paper.md
+
+# Scratch Document/Diagram Helper Scripts & Extracted Media
+audit_generated_synopsis.py
+build_synopsis_report.py
+create_major_project_synopsis.py
+create_page7_pdf.py
+dump_*.py
+extract_*.py
+generate_*.py
+inspect_*.py
+match_drawings.py
+package_overleaf_zip.py
+print_*.py
+replace_*.py
+split_pages.py
+test_*.py
+update_presentation_script.py
+extracted_media/
+extracted_pages_txt/
+srs_media/
+temp_media/
+parts/
+reference_guides/
+crop_*.jpeg
+extracted_script_pages.json
+model_architecture_with_sensors.png
+reference_software_model.png
+test_arch.png
+test_cleaned_template.docx
+test_border_output.docx
+test_footer.docx
+test_table.docx
+page_07_updated.*
+
+# Raw Pilot Logs & Intermediate Timestamped Dumps
+dataset/session_*.csv
+dataset/session_*_summary.png
+dataset/master_emg_fsr_dataset.csv
+dataset/Table1_Grasp_Dataset_*.csv
