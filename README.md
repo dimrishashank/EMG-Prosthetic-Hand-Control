@@ -25,10 +25,10 @@ This project decouples **training-time tactile supervision** from **deployment-t
 
 ## Key Engineering Highlights
 
-- **Leakage-Free Dual-Protocol Benchmarking:** Evaluated across **Pooled Stratified 80/20** (`1,504` train / `376` test windows), **Leakage-Free Chronological 80/20** (`1,540` train / `340` test windows holding out unseen late-hold temporal blocks with zero window overlap), and **4-Fold Leave-One-Subject-Out (LOSO)** cross-subject generalization.
-- **Sub-100 ms Real-Time Execution:** Meets the `<100 ms` clinical myocontrol latency constraint via `72.0 ms` (Mode 1 LUT) and `73.0 ms` (Mode 2 PyTorch CPU inference), compared against `110.4 ms` for unoptimized `200`-tree Random Forest traversal.
-- **Anti-Brownout Embedded Firmware:** Prevents USB `5 V` rail resets when driving two `SG90` micro-servos simultaneously by staggering boot attachment (`250 ms` / `150 ms`), alternating servo ticks every `12 ms`, clamping slew to `2.5°/tick`, and suppressing redundant `Servo.write()` calls (`prosthetic_hand_control.ino`).
-- **Hardware Signal Integrity:** Replaced Arduino `INPUT_PULLUP` FSR saturation (`~989` counts) with an external `1 kΩ` pull-down voltage divider (`0–3.157 V` clean dynamic range) and applied a `150 ms` causal median filter to reject servo switching transients.
+- **Leakage-Free Dual-Protocol Benchmarking:** Evaluated across **Pooled Stratified 80/20** (`1,504` train / `376` test windows, exact `80.0% / 20.0%`), **Leakage-Free Chronological Hold-Out** (`1,540` train / `340` test windows, `81.91% / 18.09%`, holding out unseen late-hold temporal blocks with zero window overlap), and **4-Fold Leave-One-Subject-Out (LOSO)** cross-subject generalization.
+- **Sub-100 ms Real-Time Execution:** Meets the `<100 ms` clinical myocontrol latency constraint via **`72.0 ms` (Mode 1 LUT)** and **`72.95 ms` ≈ `73.0 ms` (Mode 2 PyTorch CPU inference)**, compared against `110.4 ms` for unoptimized `200`-tree Random Forest traversal.
+- **Anti-Brownout Embedded Firmware:** Avoided USB `5 V` rail resets across benchtop dual-`SG90` testing by staggering boot attachment (`250 ms` / `150 ms`), alternating servo ticks every `12 ms`, clamping slew to `2.5°/tick`, and suppressing redundant `Servo.write()` calls (`prosthetic_hand_control.ino`).
+- **Deployment-Time Sensorless Control:** Fingertip FSR hardware is required *only* during offline Phase I training supervision and is completely removed during Phase II live operation.
 
 ---
 
@@ -144,6 +144,16 @@ python run_paper_benchmarks_and_figures.py
    - Option `[2]` runs a `2.5 s` Rest + `2.5 s` Flex calibration and starts live control in **Mode 1 (Hybrid RF LUT)**, **Mode 2 (1D-CNN + Bi-LSTM)**, or **Mode 3 (200-Tree RF Baseline)**.
 
 ---
+
+### Evaluation Transparency Summary (Exact Scope of Headline Numbers)
+
+| Headline Metric | Exact Scope & Conditions | Generalization Note |
+| :--- | :--- | :--- |
+| **`10,000` samples** | Exact `4` subjects × `2,500` rows (`5` loads × `2,000` each, `0` NaNs) | Verified automatically by `tests/test_sanity.py` |
+| **`94.71%` acc / `94.00%` F1** | **`3-Zone` (`Rest / Light / Firm`) Chronological** (`1,540 / 340` split) | Pooled 3-Zone = `92.02% / 91.31%`; 5-Load Chrono RF = `73.82%`; **4-Fold LOSO DL = `76.17% ± 14.47%`** (vs `%MVC` RF **`82.61% ± 7.05%`**) |
+| **`72.0 ms` latency** | **Mode 1 (`Hybrid RF LUT`)**: `10 + 50 + <0.001 + 12 ms` | **Mode 2 (`1D-CNN + Bi-LSTM`) = `72.95 ms` (`~73.0 ms`)**; Mode 3 (`200-Tree RF`) = `110.41 ms` |
+
+> **Repository Timeline:** Prototype hardware, data collection, and model benchmarks were developed locally across Aug–Dec 2026 and pushed to GitHub as a consolidated repository on Dec 7, 2026. Reproducible sanity checks live in `tests/test_sanity.py` (`pytest -v tests/test_sanity.py`).
 
 ## Author
 

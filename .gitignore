@@ -35,6 +35,7 @@ print_*.py
 replace_*.py
 split_pages.py
 test_*.py
+!tests/test_sanity.py
 update_presentation_script.py
 extracted_media/
 extracted_pages_txt/
