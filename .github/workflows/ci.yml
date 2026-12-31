@@ -1,0 +1,28 @@
+name: CI (Dataset, Firmware & Metrics Sanity)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  sanity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas pytest
+
+      - name: Run sanity tests (10k dataset, 1,880 windows, 112,932 params, latency, firmware)
+        run: pytest -v tests/test_sanity.py

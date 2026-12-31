@@ -1,5 +1,7 @@
 # Electromyography-Based Prosthetic Limb Control Using AI
 
+[![CI Sanity](https://github.com/dimrishashank/EMG-Prosthetic-Hand-Control/actions/workflows/ci.yml/badge.svg)](https://github.com/dimrishashank/EMG-Prosthetic-Hand-Control/actions/workflows/ci.yml)
+
 **A dual-sensor supervised, sensorless-deployed cyber-physical AI pipeline for real-time proportional grip control on a sub-INR 5,000 5-finger prosthetic hand.**
 
 <p align="center">
