@@ -48,3 +48,13 @@ def test_firmware_alternating_pwm_constants() -> None:
     assert re.search(r"SAMPLE_INTERVAL_MS\s*=\s*10\b", ino)
     assert re.search(r"SERVO_STEP_MS\s*=\s*12\b", ino)
     assert "servoTurn" in ino
+
+
+def test_recount_recording_windows():
+    # Exercise the CSV and JSON, without loading model weights or running firmware.
+    from pathlib import Path
+    import subprocess
+    import sys
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run([sys.executable, str(root / 'tools' / 'verify_grip_results.py')],
+                   cwd=root, check=True, timeout=60)
